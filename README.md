@@ -273,3 +273,23 @@ I participated in the G-001 review, checking the explanation against the linked 
 Each member will submit this shared README and repository link, their own contribution note, relevant research/decision links, and their individual changed/checked/next note from Section 9.
 
 **Current status:** Plan stage — not yet built. No demo exists.
+
+## Build
+
+[Live demo](https://angelobustamanteselfhost.com/python-guides/) · [Implementation and retrieval checks](https://github.com/ab2737/angelo-selfhost-cicd/blob/main/python-guides/index.html) · [QA demo](https://qa.angelobustamanteselfhost.com/python-guides/)
+
+### Source to study guide
+
+Our permitted source is the [Python 3.13 tutorial](https://docs.python.org/3.13/tutorial/datastructures.html), published under the [Python documentation license](https://docs.python.org/3.13/license.html). Search `add one object` in the demo. The search matches that phrase to the **Append one item** guide. The reader sees a short explanation, a Python example, its expected output, and a link to [More on Lists](https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists) to verify what `list.append(x)` does.
+
+### Alternative and actual checks
+
+We compared exact keyword search with keyword search plus a short list of phrases. On the same seven test cases, exact keywords passed 3/7 and expanded search passed 7/7. For example, `add one object` retrieves the append guide with expanded search. We chose expanded search because beginners can describe an action before they know the Python method name.
+
+On QA, Angelo opened **Compare retrieval checks**, observed all seven expanded-search passes, and followed the append guide’s citation to **More on Lists**. Angelo also confirmed that the production page loaded.
+
+### Contributions, help, and limits
+
+- Angelo deployed the standalone project, compared the QA results, and checked the citation.
+- Bryan’s earlier [G-001 review](#7-actual-plan-stage-checks-and-worked-example) checked the list example and flagged missing source-version and hash information. The demo now links to Python 3.13. Source hashes are still pending.
+- ChatGPT helped draft the page, retrieval checks, and Build record. The demo retrieves five prewritten guides. Unrecognized wording can return insufficient evidence, and the seven checks cover only the listed cases.
