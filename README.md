@@ -174,3 +174,100 @@ Peer Review Feedback: The feedback highlighted that the website is well organize
 System Limitations
 The system only answers questions covered by the five prewritten Python 3.13 guides. Unrecognized phrasing triggers an insufficient-evidence notice.
 The evaluation covers seven targeted test cases and does not generalize to broader Python libraries or other programming languages.
+## Checked release
+
+### Release Information
+
+- Version: 1.0
+- Release date: December 5, 2026
+- Team: Angelo Bustamante and Bryan
+- [Hosted QA Demo](https://qa.angelobustamanteselfhost.com/python-guides/)
+- [Website Source Code](https://github.com/ab2737/angelo-selfhost-cicd/blob/c27aed5d4b1958b6ad8274dec9b9a9da3009ae13/python-guides/index.html)
+- [Successful Deployment](https://github.com/ab2737/angelo-selfhost-cicd/actions/runs/47492483101)
+- [Peer Review Issues](https://github.com/ab2737/Review-1-Plan-Group-Content-System/issues)
+
+### Setup and Deployment
+
+1. Open the website source repository.
+2. Open python-guides/index.html in a web browser to run locally.
+3. Commit website changes to the QA branch.
+4. GitHub Actions validates, builds, tests, and deploys the Docker container.
+5. Open the hosted QA website and verify the updated functionality.
+
+### Source-to-Output Trace
+
+When a user searches for "add one object," the system uses
+phrase-expanded keyword retrieval to select guide G-001,
+"Append one item."
+
+The guide provides an explanation, a runnable Python example,
+its expected output, and a citation to the official Python 3.13
+documentation.
+
+Source: [Python 3.13 — More on Lists](https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists)
+
+![Source trace](source-trace.png)
+
+### Storage and Permissions
+
+The system stores five approved source-based guide records.
+Each record contains an ID, title, keywords, source section,
+explanation, code example, expected output, and retrieval phrases.
+
+| Action | Permission |
+|---|---|
+| Search guides | Public visitors |
+| View citations | Public visitors |
+| Run temporary import checks | Public visitors |
+| Modify guide records | Authorized repository contributors |
+| Review content | Assigned teammate |
+| Deploy changes | Authorized repository maintainer |
+
+Import records are stored temporarily in browser memory.
+Public visitors cannot permanently modify the shared collection.
+Teammates review explanations, citations, and code through GitHub.
+
+### Integration and Test Results
+
+The following checks were run against the hosted QA release
+on December 5, 2026.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| First import | Add 5 guides | 5 added | PASS |
+| Repeated import | Add no duplicates | 0 added | PASS |
+| Duplicate prevention | Skip 5 duplicates | 5 skipped | PASS |
+| Invalid import | Reject invalid record | 1 rejected | PASS |
+| Final collection | 5 unique guides | 5 guides | PASS |
+| Retrieval checks | 9 successful tests | 9/9 passed | PASS |
+| Invalid search | Insufficient evidence | Insufficient evidence | PASS |
+
+![Import and retrieval checks](import-checks.png)
+
+![Invalid input test](invalid-input.png)
+
+### Known Limitations and Unfinished Work
+
+- The system contains only five Python study guides.
+- Imports use bundled, approved guide records rather than
+  automatically downloading external documentation.
+- Import storage is temporary and does not use a persistent database.
+- Automated source hashing remains unfinished.
+- Review permissions are managed through GitHub rather than
+  an in-app authentication system.
+- Live LLM-generated responses remain outside the current scope.
+
+### Team Contributions and Peer Checks
+
+Angelo Bustamante:
+- Deployed the updated hosted website.
+- Added import validation and duplicate prevention with AI assistance.
+- Prepared retrieval and invalid-input checks.
+
+Bryan:
+- Previously verified the G-001 source citation and Python code output.
+- Reviewed retrieval requirements and source documentation.
+
+Review 3 peer retests:
+- Angelo: Pending confirmation of teammate check.
+- Bryan: Pending confirmation of teammate check.
